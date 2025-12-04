@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan Amelia & Rizki</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">A & R</div>
+    <ul>
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#acara">Acara</a></li>
+        <li><a href="#lokasi">Lokasi</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#beragam">Beragam</a></li>
+        <li><a href="#tamu">Tamu</a></li>
+        <li><a href="#share">Bagikan</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header id="home" class="hero">
+    <div class="hero-content">
+        <h2>Undangan Pernikahan</h2>
+        <h1>Amelia & Muhammad Rizki</h1>
+        <p>Dengan penuh rasa syukur kami mengundang Saudara/i untuk hadir dalam acara pernikahan kami.</p>
+        <a href="#acara" class="btn">Lihat Detail Acara</a>
+    </div>
+</header>
+
+<!-- COUNTDOWN -->
+<section class="countdown">
+    <h2>Menuju Hari Bahagia</h2>
+    <div class="timer">
+        <div><span id="days">0</span>Hari</div>
+        <div><span id="hours">0</span>Jam</div>
+        <div><span id="minutes">0</span>Menit</div>
+        <div><span id="seconds">0</span>Detik</div>
+    </div>
+</section>
+
+<!-- DETAIL ACARA -->
+<section id="acara" class="acara">
+    <h2>Detail Acara</h2>
+    <div class="card">
+        <p><strong>Lokasi:</strong> Desa Wonodadi, Kec. Plantungan, Kab. Kendal</p>
+        <p><strong>Tanggal:</strong> Minggu, 25 Mei 2025</p>
+        <p><strong>Waktu:</strong> 09.00 WIB – Selesai</p>
+    </div>
+</section>
+
+<!-- MAPS -->
+<section id="lokasi" class="maps">
+    <h2>Lokasi Acara</h2>
+    <p>Silakan klik maps di bawah ini untuk navigasi:</p>
+
+    <div class="map-container">
+        <iframe 
+            src="https://maps.google.com/maps?q=-7.113948615423798,109.96341513929166&z=15&output=embed"
+            allowfullscreen></iframe>
+    </div>
+
+    <a class="btn" target="_blank"
+       href="https://www.google.com/maps?q=-7.113948615423798,109.96341513929166">Buka di Google Maps</a>
+</section>
+
+<!-- GALERI -->
+<section id="galeri" class="galeri">
+    <h2>Galeri Kami</h2>
+    <div class="galeri-container">
+        <img src="foto3.jpg">
+        <img src="foto5.jpg">
+        <img src="foto6.jpg">
+        <img src="foto7.jpg">
+    </div>
+</section>
+
+<!-- BERAGAM -->
+<section id="beragam" class="beragam">
+    <h2>Halaman Beragam</h2>
+    <div class="beragam-container">
+        <div class="item">
+            <h3>Dresscode</h3>
+            <p>Soft Cream, Gold, atau Putih.</p>
+        </div>
+        <div class="item">
+            <h3>Doa Pernikahan</h3>
+            <p>Semoga menjadi keluarga sakinah, mawaddah, warahmah.</p>
+        </div>
+        <div class="item">
+            <h3>Penerima Tamu</h3>
+            <p>Keluarga Besar Desa Wonodadi.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TAMU DIGITAL -->
+<section id="tamu" class="tamu">
+    <h2>Buku Tamu Digital</h2>
+    <p>Silakan tinggalkan nama & ucapan untuk kedua mempelai:</p>
+
+    <div class="tamu-form">
+        <input type="text" id="namaTamu" placeholder="Nama Anda">
+        <textarea id="ucapanTamu" rows="4" placeholder="Tulis ucapan terbaik Anda..."></textarea>
+        <button onclick="kirimUcapan()">Kirim Ucapan</button>
+    </div>
+
+    <div class="tamu-list" id="tamuList"></div>
+</section>
+
+<!-- BAGIKAN -->
+<section id="share" class="share">
+    <h2>Bagikan Undangan</h2>
+    <a class="btn-whatsapp" href="https://api.whatsapp.com/send?text=Hai%2C%20saya%20mengundang%20Anda%20ke%20pernikahan%20Amelia%20dan%20Muhammad%20Rizki!">Bagikan ke WhatsApp</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 Undangan Amelia & Rizki</p>
+    <p>19. Novi Sabilatul Hasanah – Kelas XI TKJ 2</p>
+</footer>
+
+<!-- SCRIPT COUNTDOWN -->
+<script>
+const targetDate = new Date("May 25, 2025 09:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    document.getElementById("days").textContent = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("hours").textContent = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    document.getElementById("minutes").textContent = Math.floor((diff%(1000*60*60))/(1000*60));
+    document.getElementById("seconds").textContent = Math.floor((diff%(1000*60))/1000);
+}, 1000);
+</script>
+
+<!-- SCRIPT TAMU DIGITAL -->
+<script>
+function kirimUcapan() {
+    const nama = document.getElementById("namaTamu").value;
+    const ucapan = document.getElementById("ucapanTamu").value;
+    const list = document.getElementById("tamuList");
+
+    if (!nama || !ucapan) {
+        alert("Input belum lengkap!");
+        return;
+    }
+
+    const box = document.createElement("div");
+    box.classList.add("ucapan-item");
+    box.innerHTML = `<h4>${nama}</h4><p>${ucapan}</p>`;
+    list.prepend(box);
+
+    document.getElementById("namaTamu").value = "";
+    document.getElementById("ucapanTamu").value = "";
+}
+</script>
+
+</body>
+</html>
